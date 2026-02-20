@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Образование Узбекской ССР</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); line-height:1.55; }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    /* ===== Выделение целого предложения (hover-подсказка) ===== */
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+
+    /* Popover (одно на весь сайт) */
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(380px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{
+      margin:0;
+      font-size:14px;
+      line-height:1.35;
+      color:rgba(234,240,248,.92);
+    }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    /* ===== Компактный мини-таймлайн ===== */
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 90px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .mini-timeline .tl-year{
+      font-weight:800;
+      color:#fff;
+      font-size:14px;
+      letter-spacing:.3px;
+      opacity:.95;
+    }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:12px;
+      transform:translateX(-50%);
+      width:2px;
+      height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{
+      text-align:center;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+    }
+
+    @media (max-width: 740px){
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 84px 14px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>3.7. Образование Узбекской ССР</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Декларация о создании Узбекской ССР (1925)</h2>
+      <p>
+        <span class="mark" data-title="Ключевой факт">
+          На первом Всеузбекском учредительном курултае Советов (13–17 февраля 1925 года, Бухара)
+          была принята «Декларация о создании Узбекской Советской Социалистической Республики».
+        </span>
+      </p>
+      <p>
+        В Декларации отмечалось, что в состав новообразованной Узбекской ССР вошли:
+        Ташкентская, Самаркандская, Ферганская, Кашкадарьинская, Зарафшанская (Бухарская),
+        Сурхандарьинская, Хорезмская области и Таджикская АССР.
+      </p>
+      <p>
+        На курултае председателем Совета Народных Комиссаров был избран Файзулла Ходжаев,
+        а председателем Центрального Исполнительного Комитета Советов Узбекской ССР —
+        активист общества «Кошчи» Юлдаш Ахунбабаев.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Курултай и декларация" title="Курултай и декларация">
+        <div class="caption">Бухара (1925): политическое оформление Узбекской ССР</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Население и высшие органы власти</h2>
+      <p>
+        В конце 1924 года население республик Средней Азии составляло 8 131 062 человека,
+        и почти половина из них проживала в Узбекистане.
+      </p>
+      <p>
+        Были созданы высшие органы власти республики:
+        Центральный Исполнительный Комитет Узбекской ССР (ЦИК УзССР) и
+        Совет Народных Комиссаров Узбекской ССР (СНК УзССР).
+      </p>
+      <p class="caption" style="margin-top:6px">
+        Справочно (по тексту): в Туркестанской АССР — 9 уездов, 133 района и 7 сельских округов;
+        в Бухарской республике — 9 областей; в Хорезмской — 23 района.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Органы власти" title="Органы власти">
+        <div class="caption">ЦИК и СНК — два ключевых центра управления республикой</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Столицы Узбекской ССР</h2>
+      <p>
+        В период образования Узбекской ССР (февраль–апрель 1925 года) столицей была Бухара.
+        С апреля 1925 года по сентябрь 1930 года столицей Узбекской ССР стал Самарканд.
+      </p>
+      <p>
+        <span class="mark" data-title="20 сентября 1930">
+          20 сентября 1930 года столица Узбекистана была перенесена в город Ташкент —
+          более важный экономический, политический и культурный центр республики.
+        </span>
+      </p>
+      <p>
+        Отмечалось, что Самарканд находился в центре республики, что способствовало объединению всех частей территории
+        и оживлению работы советских организаций.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Столицы УзССР" title="Столицы УзССР">
+        <div class="caption">Бухара → Самарканд → Ташкент (1930)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Административно-территориальное деление</h2>
+      <p>
+        <span class="mark" data-title="29 января 1925">
+          29 января 1925 года в Узбекской ССР впервые было проведено административно-территориальное деление.
+        </span>
+        Были образованы первые 7 областей (Зарафшанская, Самаркандская, Ташкентская, Ферганская,
+        Сурхандарьинская, Кашкадарьинская, Хорезмская) и отдельный Канимехский район.
+      </p>
+      <p>
+        <span class="mark" data-title="29 сентября 1926">
+          29 сентября 1926 года были образованы 10 округов
+          (Хорезмский, Бухарский, Среднезарафшанский, Самаркандский, Ташкентский, Ходжентский,
+          Кокандский, Андижанский, Сурхандарьинский, Кашкадарьинский) и отдельный Канимехский район.
+        </span>
+      </p>
+      <p>
+        В тексте также приводится пример административного деления Туркестанского края:
+        Туркестанское генерал-губернаторство делилось на области, уезды, участки, волости и аксакальства.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Административное деление" title="Административное деление">
+        <div class="caption">Этапы: 7 областей (1925) → 10 округов (1926)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Компартия Узбекистана и массовые организации</h2>
+      <p>
+        На I учредительном съезде Коммунистической партии Узбекистана (6–12 февраля 1925 года, Старая Бухара)
+        была организационно оформлена коммунистическая (большевистская) партия Узбекистана.
+        Ответственными секретарями ЦК были избраны Владимир Иванов и Акмаль Икрамов.
+      </p>
+      <p>
+        В политической жизни республики партия играла ведущую роль и выполняла решения,
+        которые разрабатывались в Москве; в тексте подчёркивается, что она считалась филиалом КПСС в Узбекской ССР.
+      </p>
+      <p>
+        <span class="mark" data-title="30 марта 1927">
+          30 марта 1927 года была принята первая Конституция Узбекской ССР.
+        </span>
+      </p>
+      <p>
+        21 марта 1925 года были заложены основы организации профсоюзов (Узсовпроф действовал под руководством ВЦСПС).
+        В 1925 году был создан Ленинский коммунистический союз молодёжи Узбекистана (ЛКСМУ).
+      </p>
+      <p>
+        Союз «Кошчи» функционировал в 1920–1933 годы; в 1925 году он объединял около 200 000 человек
+        и постепенно превращался в опору большевиков для проведения политики в кишлаках.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K5.png" alt="Организации" title="Организации">
+        <div class="caption">Партия, профсоюзы, комсомол и «Кошчи» — элементы советской политической системы</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Изменения статусов автономий и республик</h2>
+      <p>
+        1–12 декабря 1926 года была принята декларация об образовании Таджикской АССР в составе Узбекской ССР.
+      </p>
+      <p>
+        16 октября 1929 года вместо Таджикской АССР была образована Таджикская ССР,
+        и республика вышла из состава Узбекской ССР; Ходжентский округ был передан Таджикской ССР.
+      </p>
+      <p>
+        <span class="mark" data-title="5 декабря 1936">
+          5 декабря 1936 года территория Каракалпакской АССР вошла в состав Узбекской ССР.
+        </span>
+        Указывается также, что в 1925–1932 годах Каракалпакстан находился в составе Казахстана,
+        а в 1932–1936 — в составе РСФСР.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K6.png" alt="Статусы автономий" title="Статусы автономий">
+        <div class="caption">1926–1936: изменения статуса Таджикистана и Каракалпакстана</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Таймлайн</h2>
+
+      <div class="mini-timeline" aria-label="Мини-таймлайн ключевых событий">
+        <div class="tl-row">
+          <div class="tl-year">13–17.02.1925</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Бухара:</strong> принятие Декларации о создании Узбекской ССР.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">29.01.1925</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Деление:</strong> 7 областей + Канимехский район.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">04.1925</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Столица:</strong> Самарканд (после Бухары).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">29.09.1926</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Деление:</strong> 10 округов + Канимехский район.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">30.03.1927</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Конституция:</strong> первая Конституция Узбекской ССР.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">20.09.1930</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Столица:</strong> перенос в Ташкент.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">16.10.1929</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Таджикистан:</strong> образование Таджикской ССР, выход из состава УзССР.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">05.12.1936</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Каракалпакстан:</strong> Каракалпакская АССР входит в состав УзССР.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Popover для выделенных предложений -->
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Контроль</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведи на выделенное предложение — подсказка появится. На телефоне: тап.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT Образовательный контент с поддержкой ИИ — Образование Узбекской ССР
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+
+      const FIXED_DESC =
+        "Контрольные точки: 13–17.02.1925 (Декларация, Бухара); столицы: Бухара → Самарканд → Ташкент (20.09.1930); деление: 29.01.1925 и 29.09.1926; Конституция: 30.03.1927; 1929 (Таджикская ССР), 1936 (Каракалпакская АССР в составе УзССР).";
+
+      let hideTimer = null;
+      let lockedByTap = false;
+
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 120) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || "Важно";
+        tpBadge.textContent = "Контроль";
+        tpDesc.textContent  = FIXED_DESC;
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!pop.classList.contains('show')) pop.style.display = 'none';
+        }, 140);
+      }
+
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!lockedByTap) hide();
+        }, 120);
+      }
+
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          lockedByTap = false;
+          clearTimeout(hideTimer);
+          showFor(el);
+        });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) {
+            lockedByTap = false;
+            hide();
+          } else {
+            lockedByTap = true;
+            showFor(t);
+          }
+        } else {
+          lockedByTap = false;
+          hide();
+        }
+      }, {passive:true});
+
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape'){ lockedByTap = false; hide(); }
+      });
+    })();
+  </script>
+</body>
+</html>
+
